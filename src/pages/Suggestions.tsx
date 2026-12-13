@@ -23,6 +23,7 @@ const Suggestions = ({ user, handleLogout }: Props) => {
             if (snap.docs.length) {
                 const loadedDocs: Array<Suggestion> = [];
                 snap.docs.map((doc: any) => loadedDocs.push({ ...doc.data(), id: doc.id }));
+                loadedDocs.sort((doc1, doc2) => doc2.votes - doc1.votes);
                 setSuggentions(loadedDocs);
             }
         })
@@ -39,7 +40,9 @@ const Suggestions = ({ user, handleLogout }: Props) => {
                     uid: user.uid,
                     type: Vote.Up,
                 }]
-            })
+            });
+
+            setNewSuggestion('');
         }
     }
 
