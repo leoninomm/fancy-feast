@@ -162,6 +162,7 @@ const Card = styled.div`
 const Input = styled.input`
     background-color: white;
     color: black;
+    max-width: 60%;
     
     &:focus {
         outline: none;
