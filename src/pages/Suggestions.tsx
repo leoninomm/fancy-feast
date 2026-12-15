@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { collection, onSnapshot, addDoc, updateDoc, doc } from "firebase/firestore";
 import { db } from "../main";
+import Tabs from "../components/Tabs";
 import styled from "styled-components";
 import heart from '../assets/transgender.png';
 import poop from '../assets/poop.png';
 import { Vote } from "../utils/types";
+import type { Tab } from "../utils/types";
 
 import type { Suggestion, User } from "../utils/types";
 
@@ -16,6 +18,7 @@ type Props = {
 const Suggestions = ({ user, handleLogout }: Props) => {
     const [newSuggestion, setNewSuggestion] = useState('');
     const [suggestions, setSuggentions] = useState<Array<Suggestion>>([]);
+    const [currentTab, setCurrentTab] = useState<Tab>(0);
 
     useEffect(() => {
         const suggestionsRef = collection(db, 'Suggestions');
@@ -29,12 +32,13 @@ const Suggestions = ({ user, handleLogout }: Props) => {
         })
 
         return () => unsubscribe();
-    }, [])
+    }, []);
 
     const addSuggestion = async () => {
         if (newSuggestion) {
             await addDoc(collection(db, 'Suggestions'), {
                 name: newSuggestion,
+                type: currentTab,
                 votes: 1,
                 voted: [{
                     uid: user.uid,
@@ -115,10 +119,12 @@ const Suggestions = ({ user, handleLogout }: Props) => {
                 </div>
             </Card>
 
-            <Card style={{ flex: 2, overflow: 'scroll' }}>
-                {suggestions.map((s) => (
+            <Tabs onChangeTab={setCurrentTab}/>
+
+            <Card style={{ height: '44vh', overflow: 'scroll' }}>
+                {suggestions.filter((s) => s.type === currentTab).map((s) => (
                     <Row>
-                        <span style={{ color: 'black' }}>{s.name}</span>
+                        <span style={{ color: 'black', textAlign: 'left' }}>{s.name}</span>
                         <Votes>
                             <IconButton onClick={() => downVote(s)} $isActive={isButtonActive(s, Vote.Down)}>
                                 <img src={poop} style={{ height: 24 }}/>
