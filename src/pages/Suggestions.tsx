@@ -124,7 +124,7 @@ const Suggestions = ({ user, handleLogout }: Props) => {
             <Card style={{ height: '44vh', overflow: 'scroll' }}>
                 {suggestions.filter((s) => s.type === currentTab).map((s) => (
                     <Row>
-                        <span style={{ color: 'black', textAlign: 'left' }}>{s.name}</span>
+                        <span style={{ color: 'black', textAlign: 'left', textTransform: 'capitalize' }}>{s.name}</span>
                         <Votes>
                             <IconButton onClick={() => downVote(s)} $isActive={isButtonActive(s, Vote.Down)}>
                                 <img src={poop} style={{ height: 24 }}/>
